@@ -1,0 +1,44 @@
+﻿@model List<VacationWebManager.Models.Isci>
+
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="text-primary">İşçi Məzuniyyət Siyahısı</h2>
+        <a asp-action="YeniIsci" class="btn btn-success">+ Yeni İşçi</a>
+    </div>
+
+    <table class="table table-hover shadow-sm">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Ad Soyad</th>
+                <th>Limit</th>
+                <th>İstifadə</th>
+                <th>Qalan Gün</th>
+                <th>Əməliyyatlar</th>
+            </tr>
+        </thead> 
+        <tbody>
+            @{
+                int sira = 1;
+            }
+            @* Sira nömrəsi üçün dəyişən *@
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>#@sira</td> @* Burada bazadakı ID yox, sira nömrəsi görünəcək *@
+                    <td>@item.AdSoyad</td>
+                    <td><span class="badge bg-info">@item.Limit gün</span></td>
+                    <td>@item.Istifade gün</td>
+                    <td><span class="badge bg-warning">@(item.Limit - item.Istifade) gün</span></td>
+                    <td>
+                        <a asp-action="Duzelis" asp-route-id="@item.Id" class="btn btn-outline-primary btn-sm">Düzəliş</a>
+                        <a asp-action="Sil" asp-route-id="@item.Id" class="btn btn-outline-danger btn-sm"
+                           onclick="return confirm('Silmək istədiyinizə əminsiniz?')">Sil</a>
+                    </td>
+                </tr>
+                sira++;
+                @* Hər sətirdə nömrəni 1 artırırıq *@
+            }
+        </tbody>
+    </table>
+</div>

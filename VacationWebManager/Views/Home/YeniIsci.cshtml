@@ -1,0 +1,19 @@
+﻿@model VacationWebManager.Models.Isci
+
+<div class="container mt-5">
+    <div class="card shadow p-4 mx-auto" style="max-width: 500px;">
+        <h2 class="text-success mb-4">+ Yeni İşçi Əlavə Et</h2>
+        <form asp-action="YeniIsci" method="post">
+            <div class="mb-3">
+                <label class="form-label">Ad Soyad</label>
+                <input asp-for="AdSoyad" type="text" class="form-control" autocomplete="off" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Məzuniyyət Limiti (Gün)</label>
+                <input asp-for="Limit" type="number" class="form-control" autocomplete="off" required>
+            </div>
+            <button type="submit" class="btn btn-success w-100">Siyahıya Əlavə Et</button>
+            <a asp-action="Index" class="btn btn-link w-100 mt-2 text-secondary">Ləğv et və qayıt</a>
+        </form>
+    </div>
+</div>
